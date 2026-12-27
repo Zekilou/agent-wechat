@@ -175,6 +175,7 @@ const BY_MESSAGE: &[(&str, StatusCode)] = &[
     ("clawbot_send_unsupported", StatusCode::BAD_REQUEST),
     ("contact_card_avatar_unavailable", StatusCode::NOT_FOUND),
     ("contact_discovery_rejected", StatusCode::BAD_GATEWAY),
+    ("global_write_rate_limited", StatusCode::TOO_MANY_REQUESTS),
     // WeChat refused to change the group's administrators or join approval; nothing changed.
     ("group_change_rejected", StatusCode::BAD_GATEWAY),
     // The change was or may have been sent, but the group does not show its result.

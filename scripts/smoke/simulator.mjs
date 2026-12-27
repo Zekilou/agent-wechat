@@ -44,7 +44,9 @@ async function waitFor(label, condition, timeout = 20000) {
   throw new Error(`Timed out: ${label}`, { cause: lastError });
 }
 async function start(command, args = [], directory = data) {
-  const child = spawn(binary, [command, ...(directory ? ["--data-dir", directory] : []), ...args], { stdio: ["ignore", "pipe", "pipe"] });
+  // This synthetic workload exercises delivery and recovery at high volume.
+  const env = command === "hub" ? { ...process.env, AGENT_WECHAT_GLOBAL_WRITES_PER_MINUTE: "60000", AGENT_WECHAT_GLOBAL_WRITE_GAP_MS: "0" } : process.env;
+  const child = spawn(binary, [command, ...(directory ? ["--data-dir", directory] : []), ...args], { stdio: ["ignore", "pipe", "pipe"], env });
   processes.add(child);
   child.once("exit", () => processes.delete(child));
   let diagnostics = "";

@@ -21,7 +21,7 @@ fn setup() -> (tempfile::TempDir, Arc<Core>, Router) {
     let store = Arc::new(Store::open(&temp.path().join("data")).unwrap());
     store.create_account("one").unwrap();
     let core = Core::new(store, None).unwrap();
-    let app = router(core.clone(), OWNER);
+    let app = crate::write_limit::validation_router(core.clone(), OWNER);
     (temp, core, app)
 }
 

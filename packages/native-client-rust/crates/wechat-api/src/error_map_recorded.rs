@@ -416,6 +416,11 @@ pub(super) const RECORDED: &[(ErrorCode, u16, &str)] = &[
         400,
         "gender_cannot_be_cleared",
     ),
+    (
+        codes::GLOBAL_WRITE_RATE_LIMITED,
+        429,
+        "global_write_rate_limited",
+    ),
     (codes::GROUP_CHANGE_REJECTED, 502, "group_change_rejected"),
     (codes::GROUP_CHANGE_UNCERTAIN, 502, "group_change_uncertain"),
     (

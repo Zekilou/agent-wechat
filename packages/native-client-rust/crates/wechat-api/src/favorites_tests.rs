@@ -42,7 +42,7 @@ async fn an_add_takes_exactly_one_of_a_message_a_text_and_a_note() {
     let temp = tempfile::tempdir().unwrap();
     let store = Arc::new(Store::open(&temp.path().join("data")).unwrap());
     store.create_account("one").unwrap();
-    let app = router(Core::new(store, None).unwrap(), OWNER);
+    let app = crate::write_limit::validation_router(Core::new(store, None).unwrap(), OWNER);
     for (body, code) in [
         ("{}", "invalid_request"),
         (r#"{"messageId":"x","text":"y"}"#, "invalid_request"),
@@ -80,7 +80,7 @@ async fn note_edit_uses_its_own_sub_resource_and_patch_takes_tags_or_a_star() {
     let temp = tempfile::tempdir().unwrap();
     let store = Arc::new(Store::open(&temp.path().join("data")).unwrap());
     store.create_account("one").unwrap();
-    let app = router(Core::new(store, None).unwrap(), OWNER);
+    let app = crate::write_limit::validation_router(Core::new(store, None).unwrap(), OWNER);
     for (body, code) in [
         (r#"{"text":""}"#, "invalid_favorite_text"),
         (r#"{"text":"\n"}"#, "invalid_favorite_text"),

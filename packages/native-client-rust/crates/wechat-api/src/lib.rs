@@ -53,6 +53,7 @@ mod unsafe_projections;
 mod unsafe_pushes;
 mod unsafe_rpc;
 mod voice_transcripts;
+mod write_limit;
 use anyhow::{bail, Context, Result};
 use axum::{
     extract::{DefaultBodyLimit, Extension, Path, Query, Request, State},
@@ -930,6 +931,9 @@ fn call_routes() -> Router<App> {
     calls::routes()
 }
 pub fn router(core: Arc<Core>, token: &str) -> Router {
+    router_with_limit(core, token, write_limit::Limit::from_env())
+}
+fn router_with_limit(core: Arc<Core>, token: &str, limit: write_limit::Limit) -> Router {
     let app = App {
         core,
         token_hash: Sha256::digest(token.as_bytes()).into(),
@@ -1009,6 +1013,10 @@ pub fn router(core: Arc<Core>, token: &str) -> Router {
         .merge(unsafe_pushes::routes())
         .merge(unsafe_rpc::routes())
         .merge(call_routes())
+        .route_layer(middleware::from_fn_with_state(
+            (limit, app.core.clone()),
+            write_limit::admit,
+        ))
         .with_state(app.clone());
     // Resolve aliases before route matching so scope checks and vault AAD always
     // use the canonical account identifier.
@@ -1110,7 +1118,7 @@ mod tests {
         store.create_account("one").unwrap();
         store.create_account("two").unwrap();
         let core = Core::new(store, None).unwrap();
-        let app = router(core.clone(), OWNER);
+        let app = write_limit::validation_router(core.clone(), OWNER);
         (t, core, app)
     }
     #[tokio::test]

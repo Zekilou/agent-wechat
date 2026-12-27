@@ -1,5 +1,9 @@
 # Agent WeChat
 
+**Fork based on v4.18.0.** This branch adds a [shared write limit](WRITE_LIMIT.md)
+to the HTTP daemon. It defaults to 10 requests per rolling minute across all
+accounts and clients. Upstream binaries do not include this change.
+
 English | [简体中文](README.zh-CN.md)
 
 **Open source WeChat client alternative for desktop, AI agents, and automation.**

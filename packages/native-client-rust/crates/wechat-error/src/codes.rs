@@ -135,6 +135,7 @@ codes! {
     FORWARD_STEP_PROJECTED_EXTERNALLY = "forward_step_projected_externally",
     FRESH_PROFILE_REQUIRES_MANAGED_STORAGE = "fresh_profile_requires_managed_storage",
     GENDER_CANNOT_BE_CLEARED = "gender_cannot_be_cleared",
+    GLOBAL_WRITE_RATE_LIMITED = "global_write_rate_limited",
     GROUP_CHANGE_REJECTED = "group_change_rejected",
     GROUP_CHANGE_UNCERTAIN = "group_change_uncertain",
     GROUP_CONTACT_UNAVAILABLE = "group_contact_unavailable",

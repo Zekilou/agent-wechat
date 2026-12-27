@@ -43,6 +43,17 @@ Every `sessionRenewalSeconds` (default 86400, at least 300), the daemon asks WeC
 
 Relative paths are resolved from the config file's folder. `XDG_CONFIG_HOME` and `XDG_DATA_HOME` move the defaults. Unknown keys are rejected.
 
+### Shared write limit in this fork
+
+All accounts and clients of a running HTTP daemon share one budget for write requests such as sends, contact changes and Moments posts. Set these variables in the daemon's environment before startup.
+
+| Environment variable | Default | Range |
+| --- | ---: | --- |
+| `AGENT_WECHAT_GLOBAL_WRITES_PER_MINUTE` | 10 requests per rolling minute | 1 to 60000 |
+| `AGENT_WECHAT_GLOBAL_WRITE_GAP_MS` | 0 milliseconds between requests | 0 to 60000 |
+
+Each request counts once, including a batch. Invalid settings fall back to their defaults. Over-budget requests receive HTTP 429 with `global_write_rate_limited` and a `Retry-After` header in seconds. Reads, cancellation and sign-out remain available. Restarting the daemon clears the budget.
+
 ## OpenClaw
 
 Under `channels.agent-wechat` in `openclaw.json`. The `native` block can also go in `plugins.entries.agent-wechat.config`. These are the settings most setups use; [OpenClaw settings reference](/reference/openclaw-config/) lists every key.

@@ -33,7 +33,7 @@ fn setup() -> (tempfile::TempDir, Arc<Core>, Router) {
             .unwrap();
     }
     let core = Core::new(store, None).unwrap();
-    let app = crate::router(core.clone(), OWNER);
+    let app = crate::write_limit::validation_router(core.clone(), OWNER);
     (temp, core, app)
 }
 

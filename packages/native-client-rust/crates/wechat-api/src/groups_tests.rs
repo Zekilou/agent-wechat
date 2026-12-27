@@ -15,7 +15,7 @@ fn setup() -> (tempfile::TempDir, Arc<Core>, Router) {
     let store = Arc::new(Store::open(&temp.path().join("data")).unwrap());
     store.create_account("one").unwrap();
     let core = Core::new(store, None).unwrap();
-    let app = crate::router(core.clone(), OWNER);
+    let app = crate::write_limit::validation_router(core.clone(), OWNER);
     (temp, core, app)
 }
 
@@ -386,7 +386,7 @@ async fn every_group_change_requires_admin_and_visible_ones_a_key() {
             None,
         )
         .unwrap();
-    let app = crate::router(Core::new(store, None).unwrap(), token);
+    let app = crate::write_limit::validation_router(Core::new(store, None).unwrap(), token);
     let visible = StatusCode::BAD_REQUEST;
     // Without a login, a change the daemon admits stops at auth_required.
     let setting = StatusCode::CONFLICT;
